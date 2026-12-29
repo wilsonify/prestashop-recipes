@@ -23,7 +23,7 @@ log_message() {
 execute_mysql() {
     local query="$1"
     mysql -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -e "$query"
-    if [ $? -ne 0 ]; then
+    if [[ $? -ne 0 ]]; then
         log_message "MySQL Error: $query"
         exit 1
     fi

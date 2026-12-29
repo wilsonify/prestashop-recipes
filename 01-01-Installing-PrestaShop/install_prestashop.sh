@@ -17,7 +17,7 @@ FTP_USER="ftp_user"
 FTP_PASSWORD="ftp_password"
 
 # Step 1: Check if PRESTASHOP_VERSION is set
-if [ -z "$PRESTASHOP_VERSION" ]; then
+if [[ -z "$PRESTASHOP_VERSION" ]]; then
     echo "Error: PRESTASHOP_VERSION is not set."
     exit 1
 fi
@@ -26,7 +26,7 @@ fi
 echo "Downloading PrestaShop package..."
 mkdir -p "$DOWNLOAD_DIR"
 cd "$DOWNLOAD_DIR"
-wget "$PRESTASHOP_URL" -O prestashop.zip
+wget --max-redirect=0 "$PRESTASHOP_URL" -O prestashop.zip
 
 # Step 3: Extract PrestaShop
 echo "Extracting PrestaShop..."

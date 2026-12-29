@@ -38,10 +38,10 @@ if (typeof customizationFields !== 'undefined' && customizationFields)
 	var j = 0;
 	for (var i = 0; i < customizationFieldsBk.length; ++i)
 	{
-		var key = 'pictures_' + parseInt(id_product) + '_' + parseInt(customizationFieldsBk[i]['id_customization_field']);
+		var key = 'pictures_' + Number.parseInt(id_product) + '_' + Number.parseInt(customizationFieldsBk[i]['id_customization_field']);
 		customizationFields[i] = [];
-		customizationFields[i][0] = (parseInt(customizationFieldsBk[i]['type']) == 0) ? 'img' + i : 'textField' + j++;
-		customizationFields[i][1] = (parseInt(customizationFieldsBk[i]['type']) == 0 && customizationFieldsBk[i][key]) ? 2 : parseInt(customizationFieldsBk[i]['required']);
+		customizationFields[i][0] = (Number.parseInt(customizationFieldsBk[i]['type']) == 0) ? 'img' + i : 'textField' + j++;
+		customizationFields[i][1] = (Number.parseInt(customizationFieldsBk[i]['type']) == 0 && customizationFieldsBk[i][key]) ? 2 : Number.parseInt(customizationFieldsBk[i]['required']);
 	}
 }
 
@@ -55,11 +55,10 @@ if (typeof combinationImages !== 'undefined' && combinationImages)
 		combinationImagesJS[i] = [];
 		for (var j in combinationImages[i])
 		{
-			var id_image = parseInt(combinationImages[i][j]['id_image']);
+			var id_image = Number.parseInt(combinationImages[i][j]['id_image']);
 			if (id_image)
 			{
 				combinationImagesJS[0][k++] = id_image;
-				combinationImagesJS[i][j] = [];
 				combinationImagesJS[i][j] = id_image;
 			}
 		}
@@ -84,15 +83,15 @@ if (typeof combinations !== 'undefined' && combinations)
 	{
 		globalQuantity += combinations[i]['quantity'];
 		combinationsJS[k] = [];
-		combinationsJS[k]['idCombination'] = parseInt(i);
+		combinationsJS[k]['idCombination'] = Number.parseInt(i);
 		combinationsJS[k]['idsAttributes'] = combinations[i]['attributes'];
 		combinationsJS[k]['quantity'] = combinations[i]['quantity'];
 		combinationsJS[k]['price'] = combinations[i]['price'];
 		combinationsJS[k]['ecotax'] = combinations[i]['ecotax'];
-		combinationsJS[k]['image'] = parseInt(combinations[i]['id_image']);
+		combinationsJS[k]['image'] = Number.parseInt(combinations[i]['id_image']);
 		combinationsJS[k]['reference'] = combinations[i]['reference'];
 		combinationsJS[k]['unit_price'] = combinations[i]['unit_impact'];
-		combinationsJS[k]['minimal_quantity'] = parseInt(combinations[i]['minimal_quantity']);
+		combinationsJS[k]['minimal_quantity'] = Number.parseInt(combinations[i]['minimal_quantity']);
 
 		combinationsJS[k]['available_date'] = [];
 			combinationsJS[k]['available_date']['date'] = combinations[i]['available_date'];
@@ -101,7 +100,7 @@ if (typeof combinations !== 'undefined' && combinations)
 		combinationsJS[k]['specific_price'] = [];
 			combinationsJS[k]['specific_price']['reduction_percent'] = (combinations[i]['specific_price'] && combinations[i]['specific_price']['reduction'] && combinations[i]['specific_price']['reduction_type'] == 'percentage') ? combinations[i]['specific_price']['reduction'] * 100 : 0;
 			combinationsJS[k]['specific_price']['reduction_price'] = (combinations[i]['specific_price'] && combinations[i]['specific_price']['reduction'] && combinations[i]['specific_price']['reduction_type'] == 'amount') ? combinations[i]['specific_price']['reduction'] : 0;
-			combinationsJS[k]['price'] = (combinations[i]['specific_price'] && combinations[i]['specific_price']['price'] && parseInt(combinations[i]['specific_price']['price']) != -1) ? combinations[i]['specific_price']['price'] :  combinations[i]['price'];
+			combinationsJS[k]['price'] = (combinations[i]['specific_price'] && combinations[i]['specific_price']['price'] && Number.parseInt(combinations[i]['specific_price']['price']) != -1) ? combinations[i]['specific_price']['price'] :  combinations[i]['price'];
 
 		combinationsJS[k]['reduction_type'] = (combinations[i]['specific_price'] && combinations[i]['specific_price']['reduction_type']) ? combinations[i]['specific_price']['reduction_type'] : '';
 		combinationsJS[k]['id_product_attribute'] = (combinations[i]['specific_price'] && combinations[i]['specific_price']['id_product_attribute']) ? combinations[i]['specific_price']['id_product_attribute'] : 0;
@@ -223,12 +222,12 @@ function findSpecificPrice(){
 
 	//construct current specific price for current combination
 	domData.each(function(i){
-		var dataDiscountQuantity = parseInt($(this).attr('data-discount-quantity'));
+		var dataDiscountQuantity = Number.parseInt($(this).attr('data-discount-quantity'));
 		var dataDiscountNextQuantity = -1;
 
 		var nextQtDiscount = $(domData[i+1]);
 		if(nextQtDiscount.length){
-			dataDiscountNextQuantity = parseInt(nextQtDiscount.attr('data-discount-quantity'));
+			dataDiscountNextQuantity = Number.parseInt(nextQtDiscount.attr('data-discount-quantity'));
 		}
 		if(
 			(dataDiscountNextQuantity != -1 && nbProduct >= dataDiscountQuantity && nbProduct < dataDiscountNextQuantity) ||
@@ -296,7 +295,7 @@ $(document).on('change', '#quantity_wanted', function(e){
 		if (typeof productHasAttributes != 'undefined' && productHasAttributes){
 			updateDisplay();
 		}else{
-			$('#our_price_display').text(formatCurrency(parseFloat($('#our_price_display').attr('content')), currencyFormat, currencySign, currencyBlank));
+			$('#our_price_display').text(formatCurrency(Number.parseFloat($('#our_price_display').attr('content')), currencyFormat, currencySign, currencyBlank));
 		}
 	}
 });
@@ -351,12 +350,12 @@ if (typeof(contentOnly) !== 'undefined' && contentOnly)
 $(document).on('click', '.product_quantity_up', function(e){
 	e.preventDefault();
 	var fieldName = $(this).data('field-qty');
-	var currentVal = parseInt($('input[name='+fieldName+']').val());
+	var currentVal = Number.parseInt($('input[name='+fieldName+']').val());
 	if (!allowBuyWhenOutOfStock && quantityAvailable > 0)
 		var quantityAvailableT = quantityAvailable;
 	else
 		quantityAvailableT = 100000000;
-	if (!isNaN(currentVal) && currentVal < quantityAvailableT)
+	if (!Number.isNaN(currentVal) && currentVal < quantityAvailableT)
 		$('input[name='+fieldName+']').val(currentVal + 1).trigger('keyup');
 	else
 		$('input[name='+fieldName+']').val(quantityAvailableT);
@@ -367,8 +366,8 @@ $(document).on('click', '.product_quantity_up', function(e){
 $(document).on('click', '.product_quantity_down', function(e){
 	e.preventDefault();
 	var fieldName = $(this).data('field-qty');
-	var currentVal = parseInt($('input[name='+fieldName+']').val());
-	if (!isNaN(currentVal) && currentVal > 1)
+	var currentVal = Number.parseInt($('input[name='+fieldName+']').val());
+	if (!Number.isNaN(currentVal) && currentVal > 1)
 		$('input[name='+fieldName+']').val(currentVal - 1).trigger('keyup');
 	else
 		$('input[name='+fieldName+']').val(1);
@@ -426,9 +425,7 @@ function addCombination(idCombination, arrayOfIdAttributes, quantity, price, eco
 	combination['reference'] = reference;
 	combination['unit_price'] = unit_price;
 	combination['minimal_quantity'] = minimal_quantity;
-	combination['available_date'] = [];
 	combination['available_date'] = available_date;
-	combination['specific_price'] = [];
 	combination['specific_price'] = combination_specific_price;
 	combinations.push(combination);
 }
@@ -442,7 +439,7 @@ function findCombination()
 
 	//create a temporary 'choice' array containing the choices of the customer
 	var choice = [];
-	var radio_inputs = parseInt($('#attributes .checked > input[type=radio]').length);
+	var radio_inputs = Number.parseInt($('#attributes .checked > input[type=radio]').length);
 	if (radio_inputs)
 		radio_inputs = '#attributes .checked > input[type=radio]';
 	else
@@ -450,7 +447,7 @@ function findCombination()
 	
 	$('#attributes select, #attributes input[type=hidden], ' + radio_inputs).each(function(){
 		if (!$(this).attr('pickup') && !$(this).attr('time') && !$(this).attr('hours')) {
-			choice.push(parseInt($(this).val()));
+			choice.push(Number.parseInt($(this).val()));
 		}
 	});
 
@@ -751,13 +748,13 @@ function updatePrice()
 			{
 				var reduction = combination.specific_price.reduction;
 
-				if (typeof specific_currency !== 'undefined' && specific_currency && parseInt(combination.specific_price.id_currency) && combination.specific_price.id_currency != currency.id)
+				if (typeof specific_currency !== 'undefined' && specific_currency && Number.parseInt(combination.specific_price.id_currency) && combination.specific_price.id_currency != currency.id)
 					reduction = reduction / currencyRate;
 				else if(!specific_currency)
 					reduction = reduction * currencyRate;
 
 				if (typeof groupReduction !== 'undefined' && groupReduction > 0)
-					reduction *= 1 - parseFloat(groupReduction);
+					reduction *= 1 - Number.parseFloat(groupReduction);
 
 				priceWithDiscountsDisplay -= reduction;
 				// We recalculate the price without tax in order to keep the data consistency
@@ -836,9 +833,9 @@ function updatePrice()
 			else
 			{
 				var toFix = 2;
-				if ((parseFloat(discountPercentage).toFixed(2) - parseFloat(discountPercentage).toFixed(0)) == 0)
+				if ((Number.parseFloat(discountPercentage).toFixed(2) - Number.parseFloat(discountPercentage).toFixed(0)) == 0)
 					toFix = 0;
-				$('#reduction_percent_display').html('-' + parseFloat(discountPercentage).toFixed(toFix) + '%');
+				$('#reduction_percent_display').html('-' + Number.parseFloat(discountPercentage).toFixed(toFix) + '%');
 				$('#reduction_percent').show();
 			}
 		}
@@ -977,30 +974,30 @@ function serialScrollSetNbImages()
 // Change the current product images regarding the combination selected
 function refreshProductImages(id_product_attribute)
 {
-	id_product_attribute = parseInt(id_product_attribute);
+	id_product_attribute = Number.parseInt(id_product_attribute);
 
 	if (id_product_attribute > 0 && typeof(combinationImages) !== 'undefined' && typeof(combinationImages[id_product_attribute]) !== 'undefined')
 	{
 		$('#thumbs_list li').hide();
 		for (var i = 0; i < combinationImages[id_product_attribute].length; i++)
 			if (typeof(jqZoomEnabled) !== 'undefined' && jqZoomEnabled)
-				$('#thumbnail_' + parseInt(combinationImages[id_product_attribute][i])).show().children('a.shown').trigger('click');
+				$('#thumbnail_' + Number.parseInt(combinationImages[id_product_attribute][i])).show().children('a.shown').trigger('click');
 			else
-				$('#thumbnail_' + parseInt(combinationImages[id_product_attribute][i])).show();
+				$('#thumbnail_' + Number.parseInt(combinationImages[id_product_attribute][i])).show();
 	}
 	else
 	{
 		$('#thumbs_list li').show();
 
 		var choice = [];
-		var radio_inputs = parseInt($('#attributes .checked > input[type=radio]').length);
+		var radio_inputs = Number.parseInt($('#attributes .checked > input[type=radio]').length);
 		if (radio_inputs)
 			radio_inputs = '#attributes .checked > input[type=radio]';
 		else
 			radio_inputs = '#attributes input[type=radio]:checked';
 
 		$('#attributes select, #attributes input[type=hidden], ' + radio_inputs).each(function(){
-			choice.push(parseInt($(this).val()));
+			choice.push(Number.parseInt($(this).val()));
 		});
 
 		if (typeof combinationsHashSet !== 'undefined') {
@@ -1013,12 +1010,12 @@ function refreshProductImages(id_product_attribute)
 		}
 	}
 
-	if (parseInt($('#thumbs_list_frame >li:visible').length) != parseInt($('#thumbs_list_frame >li').length))
+	if (Number.parseInt($('#thumbs_list_frame >li:visible').length) != Number.parseInt($('#thumbs_list_frame >li').length))
 		$('#wrapResetImages').stop(true, true).show();
 	else
 		$('#wrapResetImages').stop(true, true).hide();
 
-	$('#thumbs_list_frame').width(parseInt($('#thumbs_list_frame >li').outerWidth(true) * $('#thumbs_list_frame >li').length) + 'px');
+	$('#thumbs_list_frame').width(Number.parseInt($('#thumbs_list_frame >li').outerWidth(true) * $('#thumbs_list_frame >li').length) + 'px');
 	$('#thumbs_list').trigger('goto', 0);
 	serialScrollFixLock('', '', '', '', 0);
 }
@@ -1046,7 +1043,11 @@ function submitPublishProduct(url, redirect, token)
 		function(data)
 		{
 			if (data.indexOf('error') === -1)
-				document.location.href = data;
+			{
+				var targetUrl = new URL(data, window.location.href);
+				if (targetUrl.origin === window.location.origin)
+					window.location.assign(targetUrl.pathname + targetUrl.search + targetUrl.hash);
+			}
 		}
 	);
 	return true;
@@ -1087,7 +1088,7 @@ function getProductAttribute()
 	var request = '';
 	//create a temporary 'tab_attributes' array containing the choices of the customer
 	var tab_attributes = [];
-	var radio_inputs = parseInt($('#attributes .checked > input[type=radio]').length);
+	var radio_inputs = Number.parseInt($('#attributes .checked > input[type=radio]').length);
 	if (radio_inputs)
 		radio_inputs = '#attributes .checked > input[type=radio]';
 	else

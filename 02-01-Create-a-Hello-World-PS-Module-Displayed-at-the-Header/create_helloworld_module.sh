@@ -16,7 +16,7 @@ log_message() {
 
 # Function to create a directory and handle errors
 create_dir() {
-    if [ ! -d "$1" ]; then
+    if [[ ! -d "$1" ]]; then
         mkdir -p "$1" && log_message "Created directory: $1"
     else
         log_message "Directory already exists: $1"
@@ -30,7 +30,7 @@ create_dir "$MODULE_DIR"
 # Step 2: Create the Main PHP File
 log_message "Creating the main PHP file: $MODULE_PHP"
 
-if [ ! -f "$MODULE_PHP" ]; then
+if [[ ! -f "$MODULE_PHP" ]]; then
     cat <<EOL > "$MODULE_PHP"
 <?php
 if (!defined('_PS_VERSION_')) {
@@ -75,7 +75,7 @@ fi
 # Step 3: Create the Icon File (16x16 pixels)
 log_message "Creating a placeholder icon: $MODULE_ICON"
 # Check if the icon file exists before creating it
-if [ ! -f "$MODULE_ICON" ]; then
+if [[ ! -f "$MODULE_ICON" ]]; then
     convert -size 16x16 xc:white -gravity center -draw "text 0,0 'HW'" "$MODULE_ICON" && log_message "Icon file created successfully."
 else
     log_message "Icon file already exists: $MODULE_ICON"
@@ -84,7 +84,7 @@ fi
 # Step 4: Create the config.xml File
 log_message "Creating config.xml file: $MODULE_XML"
 
-if [ ! -f "$MODULE_XML" ]; then
+if [[ ! -f "$MODULE_XML" ]]; then
     cat <<EOL > "$MODULE_XML"
 <?xml version="1.0" encoding="UTF-8" ?>
 <module>
@@ -109,7 +109,7 @@ log_message "Creating the template file for displaying 'Hello World'"
 
 create_dir "$MODULE_DIR/views/templates/hook"
 TEMPLATE_FILE="$MODULE_DIR/views/templates/hook/helloworld.tpl"
-if [ ! -f "$TEMPLATE_FILE" ]; then
+if [[ ! -f "$TEMPLATE_FILE" ]]; then
     cat <<EOL > "$TEMPLATE_FILE"
 <div style="text-align: center; font-size: 20px; color: #4CAF50;">
     <strong>{$helloworld_message}</strong>
@@ -125,7 +125,7 @@ log_message "Creating the CSS file to style the 'Hello World' message"
 
 create_dir "$MODULE_DIR/views/css"
 CSS_FILE="$MODULE_DIR/views/css/helloworld.css"
-if [ ! -f "$CSS_FILE" ]; then
+if [[ ! -f "$CSS_FILE" ]]; then
     cat <<EOL > "$CSS_FILE"
 div {
     margin-top: 20px;

@@ -24,7 +24,7 @@ fi
 
 # 2. Configure OpenSSL
 echo "Configuring OpenSSL..."
-if [ ! -f "$APACHE_CONF/openssl.cnf" ]; then
+if [[ ! -f "$APACHE_CONF/openssl.cnf" ]]; then
     echo "OpenSSL configuration file not found. Please ensure OpenSSL is properly installed."
     exit 1
 fi
@@ -39,21 +39,21 @@ cd "$OPENSSL_PATH"
 
 # Generate a private key
 openssl genrsa -out "$CERT_KEY" 2048
-if [ $? -ne 0 ]; then
+if [[ $? -ne 0 ]]; then
     echo "Error generating private key."
     exit 1
 fi
 
 # Generate CSR
 openssl req -new -key "$CERT_KEY" -out "$CERT_CSR"
-if [ $? -ne 0 ]; then
+if [[ $? -ne 0 ]]; then
     echo "Error generating CSR."
     exit 1
 fi
 
 # Self-sign the certificate
 openssl x509 -req -days 365 -in "$CERT_CSR" -signkey "$CERT_KEY" -out "$CERT_CRT"
-if [ $? -ne 0 ]; then
+if [[ $? -ne 0 ]]; then
     echo "Error generating the certificate."
     exit 1
 fi
@@ -84,7 +84,7 @@ echo "Restarting Apache to apply SSL changes..."
 cd "$WAMP_PATH"
 wampmanager.exe -restart
 
-if [ $? -eq 0 ]; then
+if [[ $? -eq 0 ]]; then
     echo "Apache restarted successfully with SSL enabled."
 else
     echo "Error restarting Apache."

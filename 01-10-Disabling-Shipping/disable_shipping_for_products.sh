@@ -18,7 +18,7 @@ log_message() {
 execute_mysql() {
     local query="$1"
     mysql -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -e "$query"
-    if [ $? -ne 0 ]; then
+    if [[ $? -ne 0 ]]; then
         log_message "MySQL Error: $query"
         exit 1
     fi
@@ -33,7 +33,7 @@ VALUES ('$CARRIER_REFERENCE', '$CARRIER_NAME', 1, 0, 1, 1, 1);"
 
 # Get the newly created carrier ID
 CARRIER_ID=$(mysql -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -s -N -e "SELECT id_carrier FROM ps_carrier WHERE reference = '$CARRIER_REFERENCE';")
-if [ -z "$CARRIER_ID" ]; then
+if [[ -z "$CARRIER_ID" ]]; then
     log_message "Error: Could not retrieve the Carrier ID for Free Shipping."
     exit 1
 fi

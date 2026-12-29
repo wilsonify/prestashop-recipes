@@ -22,7 +22,7 @@ log_message() {
 execute_mysql() {
     local query="$1"
     mysql -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -e "$query"
-    if [ $? -ne 0 ]; then
+    if [[ $? -ne 0 ]]; then
         log_message "MySQL Error: $query"
         exit 1
     fi
@@ -37,7 +37,7 @@ log_message "MultiStore enabled successfully."
 log_message "Checking if store '$NEW_STORE_NAME' exists..."
 EXISTING_STORE_ID=$(mysql -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -s -N -e "SELECT id_shop FROM ps_shop WHERE name = '$NEW_STORE_NAME';")
 
-if [ -z "$EXISTING_STORE_ID" ]; then
+if [[ -z "$EXISTING_STORE_ID" ]]; then
     log_message "Adding a new store to the MultiStore network..."
     execute_mysql "INSERT INTO ps_shop (id_shop_group, name, active, deleted, id_shop_category) VALUES (1, '$NEW_STORE_NAME', 1, 0, 1);"
     NEW_STORE_ID=$(mysql -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -s -N -e "SELECT id_shop FROM ps_shop WHERE name = '$NEW_STORE_NAME';")

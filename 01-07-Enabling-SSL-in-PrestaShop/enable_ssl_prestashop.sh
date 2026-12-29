@@ -25,7 +25,7 @@ if ! command -v openssl &> /dev/null
 then
     log_message "OpenSSL is not installed. Installing OpenSSL..."
     sudo apt update && sudo apt install openssl -y
-    if [ $? -ne 0 ]; then
+    if [[ $? -ne 0 ]]; then
         log_message "Error installing OpenSSL. Exiting."
         exit 1
     fi
@@ -41,9 +41,9 @@ sudo mkdir -p "$KEYS_DIR" "$CERTS_DIR"
 sudo chmod 700 "$KEYS_DIR"
 
 # Generate private key if it doesn't exist
-if [ ! -f "$KEYS_DIR/server.key" ]; then
+if [[ ! -f "$KEYS_DIR/server.key" ]]; then
     sudo openssl genrsa -out "$KEYS_DIR/server.key" 2048
-    if [ $? -ne 0 ]; then
+    if [[ $? -ne 0 ]]; then
         log_message "Error generating private key. Exiting."
         exit 1
     fi
@@ -52,9 +52,9 @@ else
 fi
 
 # Generate CSR (Certificate Signing Request) if it doesn't exist
-if [ ! -f "$CERTS_DIR/server.csr" ]; then
+if [[ ! -f "$CERTS_DIR/server.csr" ]]; then
     sudo openssl req -new -key "$KEYS_DIR/server.key" -out "$CERTS_DIR/server.csr" -subj "/C=US/ST=State/L=City/O=Organization/OU=IT/CN=localhost"
-    if [ $? -ne 0 ]; then
+    if [[ $? -ne 0 ]]; then
         log_message "Error generating CSR. Exiting."
         exit 1
     fi
@@ -63,9 +63,9 @@ else
 fi
 
 # Self-sign the certificate if it doesn't exist (valid for 365 days)
-if [ ! -f "$CERTS_DIR/server.crt" ]; then
+if [[ ! -f "$CERTS_DIR/server.crt" ]]; then
     sudo openssl x509 -req -days 365 -in "$CERTS_DIR/server.csr" -signkey "$KEYS_DIR/server.key" -out "$CERTS_DIR/server.crt"
-    if [ $? -ne 0 ]; then
+    if [[ $? -ne 0 ]]; then
         log_message "Error generating the certificate. Exiting."
         exit 1
     fi
@@ -99,7 +99,7 @@ fi
 # Restart Apache to apply SSL changes
 log_message "Restarting Apache to apply SSL changes..."
 sudo systemctl restart apache2
-if [ $? -ne 0 ]; then
+if [[ $? -ne 0 ]]; then
     log_message "Error restarting Apache. Exiting."
     exit 1
 fi
@@ -115,14 +115,14 @@ fi
 
 # Enable SSL in PrestaShop
 mysql -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -e "UPDATE ps_configuration SET value='1' WHERE name='PS_SSL_ENABLED';"
-if [ $? -ne 0 ]; then
+if [[ $? -ne 0 ]]; then
     log_message "Failed to enable SSL in PrestaShop database. Exiting."
     exit 1
 fi
 
 # Enable Force SSL in PrestaShop
 mysql -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -e "UPDATE ps_configuration SET value='1' WHERE name='PS_FORCE_SSL';"
-if [ $? -ne 0 ]; then
+if [[ $? -ne 0 ]]; then
     log_message "Failed to enable Force HTTPS in PrestaShop database. Exiting."
     exit 1
 fi

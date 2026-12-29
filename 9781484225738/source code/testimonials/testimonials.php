@@ -81,7 +81,8 @@ class Testimonials extends Module {
 	
 	private function imageCheck($image) 
 	{
-		//Controllo se c'è una immagine da salvare
+		$output = '';
+		//Controllo se c'ï¿½ una immagine da salvare
         if ($image['name'] != "" )
         {
             // Allowed image formats
@@ -92,21 +93,22 @@ class Testimonials extends Module {
             {
                 $path = '../upload/';
 
-                //Controllo se esiste già un file con questo nome
+                //Controllo se esiste giï¿½ un file con questo nome
 
                 //Carico il file
                 if( ! move_uploaded_file($image['tmp_name'], $path.$image['name']) )
                 {
                         $output .= $this->displayError( $path.$image['name'] );
-                        return $output.$this->displayForm();
+                        return $output;
                 }
             }
             else
             {
                 $output .= $this->displayError( $this->l('Invalid image format.') );
-                return $output.$this->displayForm();
+                return $output;
             }
-        }   
+        }
+        return $output;
 	}
 	
 	public function getContent()

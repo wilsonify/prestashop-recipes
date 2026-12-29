@@ -30,7 +30,7 @@ fi
 # Step 2: Download PrestaShop
 echo "Downloading PrestaShop..."
 cd /tmp
-wget "$PRESTASHOP_URL" -O prestashop.zip
+wget --max-redirect=0 "$PRESTASHOP_URL" -O prestashop.zip
 
 # Step 3: Extract PrestaShop
 echo "Extracting PrestaShop files..."
@@ -45,7 +45,7 @@ sudo chmod -R 755 "$PRESTASHOP_DIR"
 # Step 5: Set Up MySQL Database for PrestaShop
 echo "Setting up MySQL database for PrestaShop..."
 # Use root password securely via environment variable (e.g., MYSQL_ROOT_PASSWORD)
-if [ -z "$MYSQL_ROOT_PASSWORD" ]; then
+if [[ -z "$MYSQL_ROOT_PASSWORD" ]]; then
   echo "Error: MYSQL_ROOT_PASSWORD is not set."
   exit 1
 fi

@@ -82,7 +82,7 @@ $(document).ready(function(){
 					for(var error in jsonData.errors)
 						//IE6 bug fix
 						if(error !== 'indexOf')
-							errors += $('<div />').html(jsonData.errors[error]).text() + "\n";
+							errors += htmlToText(jsonData.errors[error]) + "\n";
 					if (!!$.prototype.fancybox)
 					    $.fancybox.open([
 				        {
@@ -101,7 +101,7 @@ $(document).ready(function(){
 				else
 				{
 					if (jsonData.refresh)
-						window.location.href = window.location.href;
+						window.location.reload();
 					updateCartSummary(jsonData.summary);
 					if (window.ajaxCart != undefined)
 						ajaxCart.updateCart(jsonData);
@@ -388,11 +388,11 @@ function updateQty(val, cart, el)
 	{
 		var hidden = $(prefix + 'input[name=' + id + '_hidden]').val();
 		var input = $(prefix + 'input[name=' + id + ']').val();
-		var QtyToUp = parseInt(input) - parseInt(hidden);
+		var QtyToUp = Number.parseInt(input) - Number.parseInt(hidden);
 
-		if (parseInt(QtyToUp) > 0)
+		if (Number.parseInt(QtyToUp) > 0)
 			upQuantity(id.replace('quantity_', ''), QtyToUp);
-		else if(parseInt(QtyToUp) < 0)
+		else if(Number.parseInt(QtyToUp) < 0)
 			downQuantity(id.replace('quantity_', ''), QtyToUp);
 	}
 	else
@@ -410,13 +410,13 @@ function deleteProductFromSummary(id)
 	var id_address_delivery = 0;
 	var ids = 0;
 	ids = id.split('_');
-	productId = parseInt(ids[0]);
+	productId = Number.parseInt(ids[0]);
 	if (typeof(ids[1]) !== 'undefined')
-		productAttributeId = parseInt(ids[1]);
+		productAttributeId = Number.parseInt(ids[1]);
 	if (typeof(ids[2]) !== 'undefined' && ids[2] !== 'nocustom')
-		customizationId = parseInt(ids[2]);
+		customizationId = Number.parseInt(ids[2]);
 	if (typeof(ids[3]) !== 'undefined')
-		id_address_delivery = parseInt(ids[3]);
+		id_address_delivery = Number.parseInt(ids[3]);
 	$.ajax({
 		type: 'POST',
 		headers: { "cache-control": "no-cache" },
@@ -440,7 +440,7 @@ function deleteProductFromSummary(id)
 				for(var error in jsonData.errors)
 					//IE6 bug fix
 					if(error !== 'indexOf')
-						errors += $('<div />').html(jsonData.errors[error]).text() + "\n";
+						errors += htmlToText(jsonData.errors[error]) + "\n";
 									if (!!$.prototype.fancybox)
 											$.fancybox.open([
 													{
@@ -462,10 +462,10 @@ function deleteProductFromSummary(id)
 					location.reload();
 					return;
 				}
-				if (parseInt(jsonData.summary.products.length) == 0)
+				if (Number.parseInt(jsonData.summary.products.length) == 0)
 				{
 					if (typeof(orderProcess) == 'undefined' || orderProcess !== 'order-opc')
-						document.location.href = document.location.href; // redirection
+						location.reload(); // redirection
 					else
 					{
 						$('#center_column').children().each(function() {
@@ -494,7 +494,7 @@ function deleteProductFromSummary(id)
 						if (jsonData.summary.products[i].id_product == productId
 							&& jsonData.summary.products[i].id_product_attribute == productAttributeId
 							&& jsonData.summary.products[i].id_address_delivery == id_address_delivery
-							&& (parseInt(jsonData.summary.products[i].customizationQuantityTotal) > 0))
+							&& (Number.parseInt(jsonData.summary.products[i].customizationQuantityTotal) > 0))
 								exist = true;
 					}
 					// if all customization removed => delete product line
@@ -585,13 +585,13 @@ function upQuantity(id, qty)
 	var id_address_delivery = 0;
 	var ids = 0;
 	ids = id.split('_');
-	productId = parseInt(ids[0]);
+	productId = Number.parseInt(ids[0]);
 	if (typeof(ids[1]) !== 'undefined')
-		productAttributeId = parseInt(ids[1]);
+		productAttributeId = Number.parseInt(ids[1]);
 	if (typeof(ids[2]) !== 'undefined' && ids[2] !== 'nocustom')
-		customizationId = parseInt(ids[2]);
+		customizationId = Number.parseInt(ids[2]);
 	if (typeof(ids[3]) !== 'undefined')
-		id_address_delivery = parseInt(ids[3]);
+		id_address_delivery = Number.parseInt(ids[3]);
 
 	$.ajax({
 		type: 'POST',
@@ -620,7 +620,7 @@ function upQuantity(id, qty)
 				for(var error in jsonData.errors)
 					//IE6 bug fix
 					if(error !== 'indexOf')
-						errors += $('<div />').html(jsonData.errors[error]).text() + "\n";
+						errors += htmlToText(jsonData.errors[error]) + "\n";
 				if (!!$.prototype.fancybox)
 				    $.fancybox.open([
 			        {
@@ -639,7 +639,7 @@ function upQuantity(id, qty)
 			else
 			{
 				if (jsonData.refresh)
-					window.location.href = window.location.href;
+					window.location.reload();
 				updateCartSummary(jsonData.summary);
 				if (window.ajaxCart != undefined)
 					ajaxCart.updateCart(jsonData);
@@ -694,13 +694,13 @@ function downQuantity(id, qty)
 	var ids = 0;
 
 	ids = id.split('_');
-	productId = parseInt(ids[0]);
+	productId = Number.parseInt(ids[0]);
 	if (typeof(ids[1]) !== 'undefined')
-		productAttributeId = parseInt(ids[1]);
+		productAttributeId = Number.parseInt(ids[1]);
 	if (typeof(ids[2]) !== 'undefined' && ids[2] !== 'nocustom')
-		customizationId = parseInt(ids[2]);
+		customizationId = Number.parseInt(ids[2]);
 	if (typeof(ids[3]) !== 'undefined')
-		id_address_delivery = parseInt(ids[3]);
+		id_address_delivery = Number.parseInt(ids[3]);
 
 	if (newVal > 0 || $('#product_' + id + '_gift').length)
 	{
@@ -732,7 +732,7 @@ function downQuantity(id, qty)
 					for(var error in jsonData.errors)
 						//IE6 bug fix
 						if(error !== 'indexOf')
-							errors += $('<div />').html(jsonData.errors[error]).text() + "\n";
+							errors += htmlToText(jsonData.errors[error]) + "\n";
                     if (!!$.prototype.fancybox)
                         $.fancybox.open([
                             {
@@ -751,7 +751,7 @@ function downQuantity(id, qty)
 				else
 				{
 					if (jsonData.refresh)
-						window.location.href = window.location.href;
+						window.location.reload();
 					updateCartSummary(jsonData.summary);
 
 					if (window.ajaxCart !== undefined)
@@ -781,6 +781,44 @@ function downQuantity(id, qty)
 	{
 		deleteProductFromSummary(id);
 	}
+}
+
+function htmlToText(value)
+{
+	var doc = new DOMParser().parseFromString(String(value), 'text/html');
+	return doc.body ? doc.body.textContent || '' : '';
+}
+
+function safeHookHtml(html)
+{
+	var parsed = new DOMParser().parseFromString(String(html == null ? '' : html), 'text/html');
+	var blocked = { SCRIPT: true, IFRAME: true, OBJECT: true, EMBED: true, LINK: true, META: true, BASE: true, FORM: true };
+	var nodes = Array.prototype.slice.call(parsed.body.querySelectorAll('*'));
+	nodes.forEach(function (node) {
+		if (blocked[node.tagName]) {
+			node.remove();
+			return;
+		}
+		Array.prototype.slice.call(node.attributes).forEach(function (attr) {
+			var name = attr.name.toLowerCase();
+			var value = attr.value.trim().toLowerCase();
+			if (name.indexOf('on') === 0 || name === 'srcdoc' || ((name === 'href' || name === 'src' || name === 'xlink:href' || name === 'action' || name === 'formaction') && /^(javascript|data|vbscript):/.test(value))) {
+				node.removeAttribute(attr.name);
+			}
+		});
+	});
+	return parsed.body;
+}
+
+function replaceHookHtml(containerId, html)
+{
+	var container = document.getElementById(containerId);
+	if (!container)
+		return;
+	var body = safeHookHtml(html);
+	container.textContent = '';
+	while (body.firstChild)
+		container.appendChild(document.importNode(body.firstChild, true));
 }
 
 function updateCartSummary(json)
@@ -814,7 +852,7 @@ function updateCartSummary(json)
 		var reduction = product_list[i].reduction_applies;
 		var reduction_type = product_list[i].reduction_type;
 		var reduction_symbol = '';
-		var initial_price_text = '';
+		var has_initial_price = false;
 		var initial_price = '';
 
 		if (typeof(product_list[i].price_without_quantity_discount) !== 'undefined')
@@ -857,7 +895,7 @@ function updateCartSummary(json)
 
 			if (initial_price !== '' && product_list[i].price_without_quantity_discount > product_list[i].price)
 			{
-				initial_price_text = '<li class="price-percent-reduction small">&nbsp;'+price_reduction+reduction_symbol+'&nbsp;</li><li class="old-price">' + initial_price + '</li>';
+				has_initial_price = true;
 				current_price_class += ' special-price';
 			}
 		}
@@ -865,7 +903,24 @@ function updateCartSummary(json)
 		var key_for_blockcart = product_list[i].id_product + '_' + product_list[i].id_product_attribute + '_' + product_list[i].id_address_delivery;
 		var key_for_blockcart_nocustom = product_list[i].id_product + '_' + product_list[i].id_product_attribute + '_' + ((product_list[i].id_customization && product_list[i].quantity_without_customization != product_list[i].quantity)? 'nocustom' : '0') + '_' + product_list[i].id_address_delivery;
 
-		$('#product_price_' + key_for_blockcart).html('<li class="' + current_price_class + '">' + current_price + '</li>' + initial_price_text);
+		var priceContainer = document.getElementById('product_price_' + key_for_blockcart);
+		if (priceContainer) {
+			priceContainer.textContent = '';
+			var priceItem = document.createElement('li');
+			priceItem.className = current_price_class;
+			priceItem.textContent = current_price;
+			priceContainer.appendChild(priceItem);
+			if (has_initial_price) {
+				var reductionItem = document.createElement('li');
+				reductionItem.className = 'price-percent-reduction small';
+				reductionItem.textContent = '\u00a0' + price_reduction + reduction_symbol + '\u00a0';
+				var oldPriceItem = document.createElement('li');
+				oldPriceItem.className = 'old-price';
+				oldPriceItem.textContent = initial_price;
+				priceContainer.appendChild(reductionItem);
+				priceContainer.appendChild(oldPriceItem);
+			}
+		}
 		if (typeof(product_list[i].customizationQuantityTotal) !== 'undefined' && product_list[i].customizationQuantityTotal > 0)
 			$('#total_product_price_' + key_for_blockcart).html(formatCurrency(product_customization_total, currencyFormat, currencySign, currencyBlank));
 		else
@@ -876,16 +931,16 @@ function updateCartSummary(json)
 		$('input[name=quantity_' + key_for_blockcart_nocustom + ']').val(product_list[i].id_customization? product_list[i].quantity_without_customization : product_list[i].cart_quantity);
 		$('input[name=quantity_' + key_for_blockcart_nocustom + '_hidden]').val(product_list[i].id_customization? product_list[i].quantity_without_customization : product_list[i].cart_quantity);
 		if (typeof(product_list[i].customizationQuantityTotal) !== 'undefined' && product_list[i].customizationQuantityTotal > 0)
-			$('#cart_quantity_custom_' + key_for_blockcart).html(product_list[i].customizationQuantityTotal);
-		nbrProducts += parseInt(product_list[i].quantity);
+			$('#cart_quantity_custom_' + key_for_blockcart).text(product_list[i].customizationQuantityTotal);
+		nbrProducts += Number.parseInt(product_list[i].quantity);
 	}
 
 	// Update discounts
 	var discount_count = 0;
 	for(var e in json.discounts)
 	{
-		discount_count++;
-		break;
+		if (Object.prototype.hasOwnProperty.call(json.discounts, e))
+			discount_count++;
 	}
 
 	if (!discount_count)
@@ -948,7 +1003,7 @@ function updateCartSummary(json)
 	}
 	else
 	{
-		if (parseFloat(json.total_shipping) > 0)
+		if (Number.parseFloat(json.total_shipping) > 0)
 			$('.ajax_cart_shipping_cost').text(jsonData.shippingCost);
 		else if (json.carrier.id == null && typeof(toBeDetermined) !== 'undefined' && !json.free_ship)
 			$('.ajax_cart_shipping_cost').html(toBeDetermined);
@@ -1018,14 +1073,14 @@ function updateCustomizedDatas(json)
 
 function updateHookShoppingCart(html)
 {
-	$('#HOOK_SHOPPING_CART').html(html);
+	replaceHookHtml('HOOK_SHOPPING_CART', html);
 	if (typeof initCrossSellingbxSlider !== 'undefined')
 		initCrossSellingbxSlider();
 }
 
 function updateHookShoppingCartExtra(html)
 {
-	$('#HOOK_SHOPPING_CART_EXTRA').html(html);
+	replaceHookHtml('HOOK_SHOPPING_CART_EXTRA', html);
 }
 function refreshDeliveryOptions()
 {

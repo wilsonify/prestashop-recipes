@@ -26,7 +26,7 @@ if ! command -v openssl &> /dev/null
 then
     log_message "OpenSSL is not installed. Installing OpenSSL..."
     sudo apt update && sudo apt install openssl -y
-    if [ $? -ne 0 ]; then
+    if [[ $? -ne 0 ]]; then
         log_message "Error installing OpenSSL. Exiting."
         exit 1
     fi
@@ -43,21 +43,21 @@ sudo chmod 700 "$KEYS_DIR"
 
 # Generate a private key
 sudo openssl genrsa -out "$KEYS_DIR/server.key" 2048
-if [ $? -ne 0 ]; then
+if [[ $? -ne 0 ]]; then
     log_message "Error generating private key. Exiting."
     exit 1
 fi
 
 # Generate CSR (Certificate Signing Request)
 sudo openssl req -new -key "$KEYS_DIR/server.key" -out "$CERTS_DIR/server.csr" -subj "/C=US/ST=State/L=City/O=Organization/OU=IT/CN=localhost"
-if [ $? -ne 0 ]; then
+if [[ $? -ne 0 ]]; then
     log_message "Error generating CSR. Exiting."
     exit 1
 fi
 
 # Self-sign the certificate (valid for 365 days)
 sudo openssl x509 -req -days 365 -in "$CERTS_DIR/server.csr" -signkey "$KEYS_DIR/server.key" -out "$CERTS_DIR/server.crt"
-if [ $? -ne 0 ]; then
+if [[ $? -ne 0 ]]; then
     log_message "Error generating the certificate. Exiting."
     exit 1
 fi
@@ -88,7 +88,7 @@ fi
 # 4. Restart Apache to apply SSL changes
 log_message "Restarting Apache to apply SSL changes..."
 sudo systemctl restart apache2
-if [ $? -ne 0 ]; then
+if [[ $? -ne 0 ]]; then
     log_message "Error restarting Apache. Exiting."
     exit 1
 fi
@@ -98,7 +98,7 @@ log_message "Enabling SSL in PrestaShop..."
 
 # Update PrestaShop database to enable SSL
 mysql -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" -e "UPDATE ps_configuration SET value='1' WHERE name='PS_SSL_ENABLED';"
-if [ $? -eq 0 ]; then
+if [[ $? -eq 0 ]]; then
     log_message "SSL enabled in PrestaShop."
 else
     log_message "Failed to enable SSL in PrestaShop. Exiting."

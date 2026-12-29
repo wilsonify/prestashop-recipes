@@ -4897,7 +4897,7 @@ class ProductCore extends ObjectModel
         }
         $sql = rtrim($sql, ',').')';
 
-        $hash = md5($sql);
+        $hash = hash('sha256', $sql);
         if (!isset(self::$_incat[$hash])) {
             if (!Db::getInstance(_PS_USE_SQL_SLAVE_)->getValue($sql)) {
                 return false;

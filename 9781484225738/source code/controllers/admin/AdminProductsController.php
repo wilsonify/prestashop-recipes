@@ -627,7 +627,7 @@ class AdminProductsControllerCore extends AdminController
                         );
                     } else {
                         do {
-                            $uniqid = sha1(microtime());
+                            $uniqid = bin2hex(random_bytes(16));
                         } while (file_exists(_PS_DOWNLOAD_DIR_.$uniqid));
                         if (!copy($_FILES['attachment_file']['tmp_name'], _PS_DOWNLOAD_DIR_.$uniqid)) {
                             $_FILES['attachment_file']['error'][] = $this->l('File copy failed');
@@ -2627,7 +2627,7 @@ class AdminProductsControllerCore extends AdminController
     public static function recurseCategoryForInclude($id_obj, $indexedCategories, $categories, $current, $id_category = null, $id_category_default = null, $has_suite = array())
     {
         global $done;
-        static $irow;
+        static $irow = 0;
         $content = '';
 
         if (!$id_category) {
@@ -4293,7 +4293,7 @@ class AdminProductsControllerCore extends AdminController
 
     public function initFormCombinations($obj)
     {
-        return $this->initFormAttributes($obj);
+        $this->initFormAttributes($obj);
     }
 
     /**
@@ -4344,7 +4344,7 @@ class AdminProductsControllerCore extends AdminController
                     } else {
                         $data->assign('imageType', ImageType::getFormatedName('small'));
                     }
-                    $data->assign('imageWidth', (isset($image_type['width']) ? (int)($image_type['width']) : 64) + 25);
+                    $data->assign('imageWidth', (isset($type['width']) ? (int)($type['width']) : 64) + 25);
                     foreach ($images as $k => $image) {
                         $images[$k]['obj'] = new Image($image['id_image']);
                         ++$i;
@@ -5121,7 +5121,7 @@ class AdminProductsControllerCore extends AdminController
     {
         if ($this->tabAccess['edit'] === '1') {
             if ($id_product = (int)Tools::getValue('id_product')) {
-                $bo_product_url = dirname($_SERVER['PHP_SELF']).'/index.php?tab=AdminProducts&id_product='.$id_product.'&updateproduct&token='.$this->token;
+                $bo_product_url = 'index.php?tab=AdminProducts&id_product='.$id_product.'&updateproduct&token='.$this->token;
 
                 if (Tools::getValue('redirect')) {
                     die($bo_product_url);

@@ -669,7 +669,7 @@ class ProductControllerCore extends FrontController
                 /* A smaller one */
                 elseif (!ImageManager::resize($tmp_name, _PS_UPLOAD_DIR_.$file_name.'_small', $product_picture_width, $product_picture_height)) {
                     $this->errors[] = Tools::displayError(self::IMAGE_UPLOAD_ERROR);
-                } elseif (!chmod(_PS_UPLOAD_DIR_.$file_name, 0777) || !chmod(_PS_UPLOAD_DIR_.$file_name.'_small', 0777)) {
+                } elseif (!chmod(_PS_UPLOAD_DIR_.$file_name, 0644) || !chmod(_PS_UPLOAD_DIR_.$file_name.'_small', 0644)) {
                     $this->errors[] = Tools::displayError(self::IMAGE_UPLOAD_ERROR);
                 } else {
                     $this->context->cart->addPictureToProduct($this->product->id, $indexes[$field_name], Product::CUSTOMIZE_FILE, $file_name);

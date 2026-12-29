@@ -15,7 +15,7 @@ log_message() {
 }
 
 # Check if the script is run as root (for cache clearance permission)
-if [ "$(id -u)" -ne 0 ]; then
+if [[ "$(id -u)" -ne 0 ]]; then
     log_message "This script must be run as root for cache clearance."
     exit 1
 fi
@@ -32,7 +32,7 @@ backup_database() {
     log_message "Backing up the database..."
     mysqldump -h $DB_HOST -u $DB_USER -p"$DB_PASSWORD" $DB_NAME > $BACKUP_FILE
 
-    if [ $? -eq 0 ]; then
+    if [[ $? -eq 0 ]]; then
         log_message "Database backup successful. Backup saved to $BACKUP_FILE"
     else
         log_message "Error during database backup."
@@ -47,7 +47,7 @@ restore_database() {
     read BACKUP_FILE
 
     # Check if the backup file exists
-    if [ ! -f "$BACKUP_FILE" ]; then
+    if [[ ! -f "$BACKUP_FILE" ]]; then
         log_message "Backup file does not exist. Exiting."
         echo "Backup file does not exist. Exiting."
         exit 1
@@ -57,7 +57,7 @@ restore_database() {
     log_message "Restoring the database from $BACKUP_FILE..."
     mysql -h $DB_HOST -u $DB_USER -p"$DB_PASSWORD" $DB_NAME < $BACKUP_FILE
 
-    if [ $? -eq 0 ]; then
+    if [[ $? -eq 0 ]]; then
         log_message "Database restoration successful."
     else
         log_message "Error during database restoration."
@@ -66,10 +66,10 @@ restore_database() {
 
     # Step 3: Clear PrestaShop cache after restore
     log_message "Clearing PrestaShop cache..."
-    if [ -d "$CACHE_DIR" ]; then
+    if [[ -d "$CACHE_DIR" ]]; then
         rm -rf $CACHE_DIR/prod/* $CACHE_DIR/dev/*
 
-        if [ $? -eq 0 ]; then
+        if [[ $? -eq 0 ]]; then
             log_message "Cache cleared successfully."
         else
             log_message "Error clearing cache."
