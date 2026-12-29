@@ -23,6 +23,17 @@
 *  International Registered Trademark & Property of PrestaShop SA
 */
 
+function parseCartIds(id)
+{
+	var ids = String(id).split('_');
+	return {
+		productId: Number.parseInt(ids[0]),
+		productAttributeId: typeof(ids[1]) !== 'undefined' ? Number.parseInt(ids[1]) : 0,
+		customizationId: (typeof(ids[2]) !== 'undefined' && ids[2] !== 'nocustom') ? Number.parseInt(ids[2]) : 0,
+		id_address_delivery: typeof(ids[3]) !== 'undefined' ? Number.parseInt(ids[3]) : 0
+	};
+}
+
 $(document).ready(function(){
 	$('.cart_quantity_up').off('click').on('click', function(e){
 		e.preventDefault();
@@ -404,19 +415,11 @@ function updateQty(val, cart, el)
 
 function deleteProductFromSummary(id)
 {
-	var customizationId = 0;
-	var productId = 0;
-	var productAttributeId = 0;
-	var id_address_delivery = 0;
-	var ids = 0;
-	ids = id.split('_');
-	productId = Number.parseInt(ids[0]);
-	if (typeof(ids[1]) !== 'undefined')
-		productAttributeId = Number.parseInt(ids[1]);
-	if (typeof(ids[2]) !== 'undefined' && ids[2] !== 'nocustom')
-		customizationId = Number.parseInt(ids[2]);
-	if (typeof(ids[3]) !== 'undefined')
-		id_address_delivery = Number.parseInt(ids[3]);
+	var cartIds = parseCartIds(id);
+	var customizationId = cartIds.customizationId;
+	var productId = cartIds.productId;
+	var productAttributeId = cartIds.productAttributeId;
+	var id_address_delivery = cartIds.id_address_delivery;
 	$.ajax({
 		type: 'POST',
 		headers: { "cache-control": "no-cache" },
@@ -579,19 +582,11 @@ function upQuantity(id, qty)
 {
 	if (typeof(qty) == 'undefined' || !qty)
 		qty = 1;
-	var customizationId = 0;
-	var productId = 0;
-	var productAttributeId = 0;
-	var id_address_delivery = 0;
-	var ids = 0;
-	ids = id.split('_');
-	productId = Number.parseInt(ids[0]);
-	if (typeof(ids[1]) !== 'undefined')
-		productAttributeId = Number.parseInt(ids[1]);
-	if (typeof(ids[2]) !== 'undefined' && ids[2] !== 'nocustom')
-		customizationId = Number.parseInt(ids[2]);
-	if (typeof(ids[3]) !== 'undefined')
-		id_address_delivery = Number.parseInt(ids[3]);
+	var cartIds = parseCartIds(id);
+	var customizationId = cartIds.customizationId;
+	var productId = cartIds.productId;
+	var productAttributeId = cartIds.productAttributeId;
+	var id_address_delivery = cartIds.id_address_delivery;
 
 	$.ajax({
 		type: 'POST',
@@ -687,20 +682,11 @@ function downQuantity(id, qty)
 	else if (qty < 0)
 		qty = -qty;
 
-	var customizationId = 0;
-	var productId = 0;
-	var productAttributeId = 0;
-	var id_address_delivery = 0;
-	var ids = 0;
-
-	ids = id.split('_');
-	productId = Number.parseInt(ids[0]);
-	if (typeof(ids[1]) !== 'undefined')
-		productAttributeId = Number.parseInt(ids[1]);
-	if (typeof(ids[2]) !== 'undefined' && ids[2] !== 'nocustom')
-		customizationId = Number.parseInt(ids[2]);
-	if (typeof(ids[3]) !== 'undefined')
-		id_address_delivery = Number.parseInt(ids[3]);
+	var cartIds = parseCartIds(id);
+	var customizationId = cartIds.customizationId;
+	var productId = cartIds.productId;
+	var productAttributeId = cartIds.productAttributeId;
+	var id_address_delivery = cartIds.id_address_delivery;
 
 	if (newVal > 0 || $('#product_' + id + '_gift').length)
 	{
